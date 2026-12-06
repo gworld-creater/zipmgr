@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>압축 · 해제 관리자</title>
+<meta name="theme-color" content="#2f5d8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><h1>압축 · 해제 관리자</h1>
+    <p class="sub">파일은 이 기기 안에서만 처리되고 밖으로 전송되지 않습니다.</p></div>
+    <button class="b sm" id="install" hidden>앱으로 설치</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true">압축하기</button>
+    <button role="tab" id="t2" aria-selected="false">해제 · 관리</button>
+  </div>
+
+  <section id="p1">
+    <div class="card">
+      <div class="drop" id="drop1">파일이나 폴더를 여기에 끌어다 놓거나, 아래 버튼으로 추가하세요.</div>
+      <div class="row" style="margin-top:10px">
+        <button class="b" id="addF">파일 추가</button>
+        <button class="b" id="addD">폴더 추가</button>
+        <button class="b" id="clr">모두 비우기</button>
+      </div>
+      <input type="file" id="fileIn" multiple hidden>
+      <input type="file" id="dirIn" webkitdirectory hidden>
+      <div class="stat" id="st1"></div>
+      <div class="list" id="list1" hidden></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <input type="text" id="zname" value="압축파일" aria-label="압축 파일 이름">
+        <select id="fmt" aria-label="형식">
+          <option value="zip">.zip</option>
+          <option value="tgz">.tar.gz</option>
+          <option value="tar">.tar</option>
+          <option value="7z" disabled>.7z (추가 도구 필요)</option>
+        </select>
+      </div>
+      <label class="row" style="margin-top:10px" id="defRow"><input type="checkbox" id="useDef" checked> 내용을 압축 (끄면 묶기만 해서 빠릅니다)</label>
+      <div class="row" style="margin-top:10px" id="pwRow" hidden>
+        <input type="text" id="zpw" placeholder="암호 (선택, 비우면 암호 없음)" autocomplete="off" aria-label="암호">
+      </div>
+      <div class="row" style="margin-top:12px"><button class="b pri" id="go">압축하기</button></div>
+      <progress id="pg1" max="1" value="0" hidden style="margin-top:12px"></progress>
+      <div id="res1" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="p2" hidden>
+    <div class="card">
+      <div class="drop" id="drop2">압축 파일을 여기에 끌어다 놓거나 선택하세요.</div>
+      <div class="row" style="margin-top:10px"><button class="b pri" id="openZ">압축 파일 열기</button></div>
+      <input type="file" id="zipIn" hidden>
+      <div class="mute" style="margin-top:8px" id="fmtNote"></div>
+      <div class="row" style="margin-top:10px" id="pwBox" hidden>
+        <input type="text" id="openPw" placeholder="이 압축 파일의 암호" autocomplete="off" aria-label="암호">
+        <button class="b" id="openPwGo">열기</button>
+      </div>
+    </div>
+    <div class="card" id="arc" hidden>
+      <div style="font-weight:700;overflow-wrap:anywhere" id="arcName"></div>
+      <div class="stat" id="st2"></div>
+      <div class="row"><input type="search" id="flt" placeholder="이름으로 찾기"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="b sm" id="selAll">보이는 항목 전체 선택</button>
+        <button class="b sm" id="selNone">선택 해제</button>
+        <button class="b sm" id="verify">무결성 검사</button>
+      </div>
+      <div class="list" id="list2"></div>
+      <div class="dest">
+        <div class="mute">풀 위치</div>
+        <div id="destPath" style="font-weight:600;overflow-wrap:anywhere"></div>
+        <label class="row" style="margin-top:6px"><input type="checkbox" id="mkSub" checked> 압축 파일 이름으로 폴더 만들기</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="b pri" id="toHere">여기에 풀기</button>
+        <button class="b" id="toOther">다른 위치에 풀기…</button>
+        <button class="b" id="toComp">압축 탭으로 보내기</button>
+      </div>
+      <div class="mute" style="margin-top:8px" id="outNote"></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="pv"><div class="box"><div class="row"><b id="pvT" style="flex:1;overflow-wrap:anywhere"></b><button class="b sm" id="pvX">닫기</button></div><div id="pvB" style="display:flex;flex-direction:column;min-height:0;flex:1"></div></div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
